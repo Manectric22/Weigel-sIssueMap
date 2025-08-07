@@ -14,11 +14,135 @@
   
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map').setView([29.8283, -79.5795], 4); // Center of USA
+    // Centered at 3100 Weigel Lane, Powell, TN (approximate lat/lng)
+    const map = L.map('map').setView([35.75, -84.0276], 9); // Covers Cookeville, Bristol, Chattanooga
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
+
+    // Weigel's store locations (excluding Old Stores)
+    const weigelsLocations = [
+      { name: "Weigels # 12", lat: 35.978100, lng: -84.013802 },
+      { name: "Weigels # 15", lat: 35.932461, lng: -84.020851 },
+      { name: "Weigels # 18", lat: 35.902878, lng: -84.022240 },
+      { name: "Weigels # 20", lat: 36.029510, lng: -84.031357 },
+      { name: "Weigels # 22", lat: 35.980232, lng: -83.974433 },
+      { name: "Weigels # 23", lat: 35.921886, lng: -84.092361 },
+      { name: "Weigels # 26", lat: 35.919113, lng: -84.050529 },
+      { name: "Weigels # 27", lat: 36.088867, lng: -83.923569 },
+      { name: "Weigels # 29", lat: 35.941639, lng: -84.011848 },
+      { name: "Weigels # 30", lat: 35.939773, lng: -84.094322 },
+      { name: "Weigels # 31", lat: 36.062569, lng: -83.923828 },
+      { name: "Weigels # 32", lat: 35.929355, lng: -84.088180 },
+      { name: "Weigels # 33", lat: 35.909076, lng: -84.102622 },
+      { name: "Weigels # 36", lat: 35.993616, lng: -84.311578 },
+      { name: "Weigels # 39", lat: 36.120651, lng: -83.853065 },
+      { name: "Weigels # 42", lat: 35.801658, lng: -84.260971 },
+      { name: "Weigels # 43", lat: 35.961105, lng: -83.991829 },
+      { name: "Weigels # 44", lat: 35.871498, lng: -84.182304 },
+      { name: "Weigels # 45", lat: 35.978813, lng: -84.115547 },
+      { name: "Weigels # 46", lat: 35.887653, lng: -83.938179 },
+      { name: "Weigels # 47", lat: 35.992661, lng: -83.902534 },
+      { name: "Weigels # 48", lat: 36.001224, lng: -83.777565 },
+      { name: "Weigels # 49", lat: 35.922914, lng: -84.059480 },
+      { name: "Weigels # 50", lat: 35.845749, lng: -83.995003 },
+      { name: "Weigels # 51", lat: 36.018797, lng: -83.986535 },
+      { name: "Weigels # 52", lat: 35.874298, lng: -84.096122 },
+      { name: "Weigels # 53", lat: 35.727709, lng: -83.998574 },
+      { name: "Weigels # 54", lat: 35.577152, lng: -84.270927 },
+      { name: "Weigels # 55", lat: 36.062588, lng: -83.976799 },
+      { name: "Weigels # 56", lat: 35.894458, lng: -84.172996 },
+      { name: "Weigels # 57", lat: 35.865512, lng: -84.061798 },
+      { name: "Weigels # 58", lat: 35.872241, lng: -84.441276 },
+      { name: "Weigels # 59", lat: 36.047946, lng: -84.002922 },
+      { name: "Weigels # 60", lat: 36.052093, lng: -83.874092 },
+      { name: "Weigels # 61", lat: 36.035888, lng: -83.435379 },
+      { name: "Weigels # 62", lat: 35.732303, lng: -84.390197 },
+      { name: "Weigels # 63", lat: 35.952873, lng: -84.120857 },
+      { name: "Weigels # 64", lat: 36.169236, lng: -84.078592 },
+      { name: "Weigels # 65", lat: 36.190586, lng: -83.364073 },
+      { name: "Weigels # 66", lat: 35.836171, lng: -84.291138 },
+      { name: "Weigels # 67", lat: 35.905460, lng: -83.841995 },
+      { name: "Weigels # 68", lat: 36.254744, lng: -83.277928 },
+      { name: "Weigels # 69", lat: 35.863996, lng: -83.509605 },
+      { name: "Weigels # 70", lat: 35.831333, lng: -84.166517 },
+      { name: "Weigels # 71", lat: 35.951247, lng: -84.154599 },
+      { name: "Weigels # 73", lat: 36.227482, lng: -84.156639 },
+      { name: "Weigels # 74", lat: 35.931888, lng: -84.146942 },
+      { name: "Weigels # 75", lat: 35.870701, lng: -83.756989 },
+      { name: "Weigels # 76", lat: 36.008067, lng: -84.894757 },
+      { name: "Weigels # 77", lat: 36.114239, lng: -83.496147 },
+      { name: "Weigels # 78", lat: 35.757560, lng: -84.036544 },
+      { name: "Weigels # 79", lat: 36.004626, lng: -84.250007 },
+      { name: "Weigels # 80", lat: 35.948986, lng: -83.201499 },
+      { name: "Weigels # 81", lat: 36.142934, lng: -83.278589 },
+      { name: "Weigels # 82", lat: 36.039844, lng: -84.105468 },
+      { name: "Weigels # 83", lat: 36.343040, lng: -84.164756 },
+      { name: "Weigels # 84", lat: 35.938082, lng: -83.908939 },
+      { name: "Weigels # 85", lat: 35.889895, lng: -84.549331 },
+      { name: "Weigels # 86", lat: 35.597901, lng: -84.511698 },
+      { name: "Weigels # 87", lat: 35.954704, lng: -85.039048 },
+      { name: "Weigels # 88", lat: 35.975037, lng: -83.974507 },
+      { name: "Weigels # 89", lat: 36.019278, lng: -84.053652 },
+      { name: "Weigels # 90", lat: 35.956592, lng: -83.593617 },
+      { name: "Weigels # 91", lat: 35.797627, lng: -83.589716 },
+      { name: "Weigels # 92", lat: 35.765844, lng: -83.991249 },
+      { name: "Weigels # 93", lat: 36.551208, lng: -82.625675 },
+      { name: "Weigels # 94", lat: 36.557580, lng: -82.482772 },
+      { name: "Weigels # 95", lat: 36.588529, lng: -82.266900 },
+      { name: "Weigels # 96", lat: 36.110206, lng: -83.339575 },
+      { name: "Weigels # 97", lat: 36.430972, lng: -82.310746 },
+      { name: "Weigels # 98", lat: 36.189442, lng: -83.363572 },
+      { name: "Weigels # 99", lat: 36.304517, lng: -82.447665 },
+      { name: "Weigels # 100", lat: 35.05393, lng: -85.19384 },
+      { name: "Weigels # 101", lat: 35.163159, lng: -85.248751 },
+      { name: "Weigels # 102", lat: 35.465829, lng: -84.652339 },
+      { name: "Weigels # 103", lat: 35.899694, lng: -84.139326 },
+      { name: "Weigels # 104", lat: 35.998480, lng: -84.229015 },
+      { name: "Weigels # 105", lat: 35.114574, lng: -85.258015 },
+      { name: "Weigels # 106", lat: 36.35065, lng: -82.22564 },
+      { name: "Weigels # 107", lat: 35.07875, lng: -85.26613 },
+      { name: "Weigels # 108", lat: 35.108710, lng: -85.146034 },
+      { name: "Weigels # 109", lat: 35.01887, lng: -85.17371 },
+      { name: "Weigels # 110", lat: 35.21977, lng: -84.88416 },
+      { name: "Weigels # 111", lat: 35.145089, lng: -84.809158 },
+      { name: "Weigels # 112", lat: 36.13015, lng: -83.4633 },
+      { name: "Weigels # 113", lat: 35.92846, lng: -83.58192 },
+      { name: "Weigels # 114", lat: 35.71485, lng: -84.02024 },
+      { name: "Weigels # 115", lat: 36.024168, lng: -84.000500 },
+      { name: "Weigels # 116", lat: 36.55926, lng: -82.21074 },
+      { name: "Weigels # 117", lat: 36.16843, lng: -83.40539 },
+      { name: "Weigels # 118", lat: 35.964561, lng: -84.094949 },
+      { name: "Weigels # 119", lat: 35.872073, lng: -84.328463 },
+      { name: "Weigels # 122", lat: 35.822996, lng: -83.543328 },
+      { name: "Weigels # 127", lat: 36.1628, lng: -85.5016 },
+      { name: "Weigels Commissary", lat: 35.713414, lng: -84.413543 },
+      { name: "Weigels HQ", lat: 36.023834, lng: -84.043983 },
+    ];
+
+    // List of store numbers for new store builds
+    const newStoreBuilds = [111, 113, 115, 116, 117, 118, 119, 122, 127];
+
+    // Custom red icon for new store builds
+    const redIcon = new L.Icon({
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+      shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+
+    weigelsLocations.forEach(loc => {
+      // Extract store number from name, e.g. "Weigels # 127"
+      const match = loc.name.match(/Weigels # (\d+)/);
+      const storeNum = match ? parseInt(match[1], 10) : null;
+      const markerOptions = (storeNum && newStoreBuilds.includes(storeNum)) ? { icon: redIcon } : undefined;
+      L.marker([loc.lat, loc.lng], markerOptions)
+        .addTo(map)
+        .bindPopup(loc.name);
+    });
   </script>
 </body>
 </html>
